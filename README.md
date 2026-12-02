@@ -1,34 +1,37 @@
-# التنبؤ بتكاليف التأمين الصحي باستخدام Random Forest
+# Medical Insurance Cost Prediction Using Random Forest
 
-مشروع تعلم آلي (`Regression`) للتنبؤ بقيمة تكاليف التأمين الصحي (`charges`) بناءً على بيانات العمر، الجنس، مؤشر كتلة الجسم (`BMI`)، عدد الأطفال، التدخين، والمنطقة.
+A machine learning regression project to predict individual medical insurance charges (`charges`) based on age, sex, body mass index (`BMI`), number of children, smoking status, and region.
 
-## نبذة عن البيانات
-- **ملف البيانات:** `insurance.csv`[cite: 1]
-- **الحجم:** 1,338 صف و7 أعمدة (بدون أي قيم مفقودة)[cite: 1]
-- **المتغير الهدف (`Target`):** `charges`[cite: 1]
-- **الميزات (`Features`):** `age`، `sex`، `bmi`، `children`، `smoker`، `region`[cite: 1]
+## Dataset Overview
+- **Dataset File:** `insurance.csv`
+- **Size:** 1,338 rows and 7 columns (no missing values)
+- **Target:** `charges`
+- **Features:** `age`, `sex`, `bmi`, `children`, `smoker`, `region`
 
-## خطوات العمل
-1. **استكشاف البيانات:** فحص شكل البيانات، أنواع الأعمدة، والتأكد من عدم وجود `Missing Values`[cite: 1].
-2. **تجهيز المتغيرات:** فصل `charges` كهدف (`y`) وتحويل الأعمدة النصية (`sex`، `smoker`، `region`) إلى أرقام عبر `One-Hot Encoding` (`pd.get_dummies` مع `drop_first=True`)[cite: 1].
-3. **تقسيم البيانات:** تقسيم البيانات إلى 80% تدريب (`train`) و20% اختبار (`test`) باستخدام `random_state=42`[cite: 1].
-4. **بناء وتدريب النموذج:** استخدام `RandomForestRegressor` بالإعدادات التالية:
+## Workflow
+1. **Data Exploration:** Inspected dataset shape, column data types, and checked for missing values.
+2. **Feature Preparation:** Separated `charges` as the target (`y`) and converted categorical columns (`sex`, `smoker`, `region`) into numerical features using One-Hot Encoding (`pd.get_dummies` with `drop_first=True`).
+3. **Train-Test Split:** Split the dataset into 80% training (`train`) and 20% testing (`test`) sets using `random_state=42`.
+4. **Model Training:** Trained a `RandomForestRegressor` with the following configuration:
    - `n_estimators=100`
    - `max_depth=5`
    - `min_samples_leaf=3`
-   - `random_state=42`[cite: 1]
+   - `random_state=42`
 
-## النتائج
+## Results
 
-| المقياس | Train | Test |
+| Metric | Train | Test |
 | :--- | :---: | :---: |
 | **R² Score** | 0.88216495 | 0.87726179 |
 | **MAE** | 2282.53059270 | 2509.37984223 |
 | **RMSE** | 4124.02224522 | 4365.19767066 |
 
-النتائج متقاربة بشكل جيد بين التدريب والاختبار، مما يشير إلى أداء متوازن دون `Overfitting` واضح على هذه الإعدادات[cite: 1].
+Results are closely aligned between the training and testing sets, indicating balanced performance without noticeable overfitting under these settings.
 
-## كيفية التشغيل
-1. تأكد من وجود مكتبات `pandas` و`numpy` و`scikit-learn` و`jupyter`[cite: 1].
-2. ضع ملف `insurance.csv` في نفس مجلد النوتبوك[cite: 1].
-3. شغّل خلايا ملف `Model ML With Random Forest Algorithm.ipynb` بالترتيب[cite: 1].
+## How to Run
+1. Ensure `pandas`, `numpy`, `scikit-learn`, and `jupyter` are installed.
+2. Place `insurance.csv` in the same directory as the notebook.
+3. Run the cells in `Model ML With Random Forest Algorithm.ipynb` in order.
+```[cite: 1]
+
+خده كوبي وحطه في الـ `README.md` على GitHub، ولو حابب أي تعديل تاني أنا جاهز!
